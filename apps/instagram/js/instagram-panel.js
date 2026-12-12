@@ -250,11 +250,12 @@
       _fab.style.right = 'auto';
       _fab.style.bottom = 'auto';
     } else {
-      _fab.style.left = '';
-      _fab.style.top = '';
-      _fab.style.right = '';
-      _fab.style.bottom = '';
-      _fab.setAttribute('data-pos', prefs.controlPosition || 'bottom-right');
+      var pos = prefs.controlPosition || 'bottom-right';
+      _fab.setAttribute('data-pos', pos);
+      _fab.style.left = (pos === 'bottom-left' || pos === 'top-left') ? '12px' : 'auto';
+      _fab.style.right = (pos === 'bottom-right' || pos === 'top-right') ? '12px' : 'auto';
+      _fab.style.top = (pos === 'top-left' || pos === 'top-right') ? '56px' : 'auto';
+      _fab.style.bottom = (pos === 'bottom-left' || pos === 'bottom-right') ? '68px' : 'auto';
     }
   }
 
@@ -268,6 +269,20 @@
       _fab.className = 'nx-ig-fab';
       _fab.setAttribute('aria-label', 'NEXORA Instagram Settings');
       _fab.textContent = 'NX';
+      // Inline baseline styles so NX button stays visible even if page CSP blocks <style>.
+      _fab.style.position = 'fixed';
+      _fab.style.zIndex = '2147483640';
+      _fab.style.width = '42px';
+      _fab.style.height = '42px';
+      _fab.style.borderRadius = '999px';
+      _fab.style.border = '1px solid rgba(255,255,255,0.28)';
+      _fab.style.background = 'linear-gradient(135deg, #4f46e5, #7c3aed)';
+      _fab.style.color = '#ffffff';
+      _fab.style.font = '700 13px/1 system-ui, sans-serif';
+      _fab.style.display = 'flex';
+      _fab.style.alignItems = 'center';
+      _fab.style.justifyContent = 'center';
+      _fab.style.boxShadow = '0 6px 18px rgba(0,0,0,0.45)';
       _fab.addEventListener('pointerdown', function (e) {
         _dragging = true;
         _didDrag = false;
@@ -341,6 +356,12 @@
     if (typeof ns.initCore === 'function') ns.initCore();
     if (typeof ns.initReels === 'function') ns.initReels();
     ensurePanelUi(ns.getPrefs());
+    // Re-check after initial React hydration settles.
+    setTimeout(function () {
+      if (global.document && global.document.body && (!_fab || !_fab.isConnected)) {
+        ensurePanelUi(ns.getPrefs());
+      }
+    }, 900);
   }
 
   if (global.document && global.document.readyState === 'loading') {
