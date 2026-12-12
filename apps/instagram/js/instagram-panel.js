@@ -13,17 +13,31 @@
     var doc = global.document;
     var row = doc.createElement('label');
     row.className = 'nx-ig-row';
+    row.style.display = 'flex';
+    row.style.alignItems = 'center';
+    row.style.justifyContent = 'space-between';
+    row.style.gap = '12px';
+    row.style.padding = '8px 0';
+    row.style.fontSize = '14px';
 
     var left = doc.createElement('span');
+    left.style.flex = '1';
     left.textContent = labelText;
     if (subText) {
       var sm = doc.createElement('small');
+      sm.style.display = 'block';
+      sm.style.fontSize = '11px';
+      sm.style.color = '#9ca3af';
+      sm.style.marginTop = '2px';
       sm.textContent = subText;
       left.appendChild(sm);
     }
 
     var input = doc.createElement('input');
     input.type = 'checkbox';
+    input.style.width = '18px';
+    input.style.height = '18px';
+    input.style.accentColor = '#7c3aed';
     input.checked = !!checked;
     input.onchange = function () { onChange(!!input.checked); };
 
@@ -36,12 +50,24 @@
     var doc = global.document;
     var row = doc.createElement('div');
     row.className = 'nx-ig-row';
+    row.style.display = 'flex';
+    row.style.alignItems = 'center';
+    row.style.justifyContent = 'space-between';
+    row.style.gap = '12px';
+    row.style.padding = '8px 0';
+    row.style.fontSize = '14px';
 
     var left = doc.createElement('span');
     left.textContent = labelText;
 
     var sel = doc.createElement('select');
     sel.className = 'nx-ig-select';
+    sel.style.background = '#1b2134';
+    sel.style.color = '#f4f6fb';
+    sel.style.border = '1px solid rgba(255,255,255,0.2)';
+    sel.style.borderRadius = '8px';
+    sel.style.padding = '6px 10px';
+    sel.style.fontSize = '13px';
     for (var i = 0; i < options.length; i++) {
       var opt = doc.createElement('option');
       opt.value = options[i].value;
@@ -56,6 +82,40 @@
     return row;
   }
 
+  function styleBtn(btn, variant) {
+    btn.style.width = '100%';
+    btn.style.padding = '11px 14px';
+    btn.style.borderRadius = '12px';
+    btn.style.border = 'none';
+    btn.style.fontWeight = '700';
+    btn.style.fontSize = '13px';
+    btn.style.cursor = 'pointer';
+    btn.style.marginTop = '8px';
+    btn.style.display = 'block';
+    if (variant === 'primary') {
+      btn.style.background = 'linear-gradient(135deg, #4f46e5, #06b6d4)';
+      btn.style.color = '#ffffff';
+    } else if (variant === 'danger') {
+      btn.style.background = 'rgba(239, 68, 68, 0.22)';
+      btn.style.color = '#fca5a5';
+    } else {
+      btn.style.background = '#1f263b';
+      btn.style.color = '#f4f6fb';
+    }
+  }
+
+  function styleSection(sec, titleEl) {
+    sec.style.marginTop = '12px';
+    sec.style.paddingTop = '12px';
+    sec.style.borderTop = '1px solid rgba(255,255,255,0.12)';
+    titleEl.style.fontSize = '11px';
+    titleEl.style.fontWeight = '700';
+    titleEl.style.letterSpacing = '0.06em';
+    titleEl.style.textTransform = 'uppercase';
+    titleEl.style.color = '#a9b4ce';
+    titleEl.style.marginBottom = '6px';
+  }
+
   function renderPanelBody(panel) {
     var doc = global.document;
     var prefs = ns.getPrefs();
@@ -65,12 +125,27 @@
 
     var head = doc.createElement('div');
     head.className = 'nx-ig-panel-head';
+    head.style.display = 'flex';
+    head.style.alignItems = 'center';
+    head.style.justifyContent = 'space-between';
+    head.style.gap = '8px';
+    head.style.marginBottom = '8px';
     var title = doc.createElement('h2');
     title.className = 'nx-ig-panel-title';
+    title.style.fontSize = '16px';
+    title.style.fontWeight = '700';
+    title.style.margin = '0';
     title.textContent = 'NEXORA Instagram Controls';
     var close = doc.createElement('button');
     close.type = 'button';
     close.className = 'nx-ig-close-btn';
+    close.style.border = 'none';
+    close.style.background = '#262e45';
+    close.style.color = '#ffffff';
+    close.style.borderRadius = '999px';
+    close.style.padding = '6px 14px';
+    close.style.fontSize = '13px';
+    close.style.fontWeight = '600';
     close.textContent = 'Close';
     close.onclick = function () {
       _backdrop.classList.remove('open');
@@ -91,6 +166,7 @@
     var tFeed = doc.createElement('div');
     tFeed.className = 'nx-ig-section-title';
     tFeed.textContent = 'Feed & Navigation';
+    styleSection(secFeed, tFeed);
     secFeed.appendChild(tFeed);
     secFeed.appendChild(toggleRow('Show Reels tab', 'Hide/restore Reels nav entry', prefs.showReelsTab, function (v) {
       ns.updatePrefs({ showReelsTab: v });
@@ -103,6 +179,7 @@
       folBtn.type = 'button';
       folBtn.className = 'nx-ig-btn';
       folBtn.textContent = 'Open Official Following Feed';
+      styleBtn(folBtn, 'primary');
       folBtn.onclick = function () {
         var res = ns.openFollowingFeed();
         if (!res.ok && _noticeEl) {
@@ -110,6 +187,7 @@
           _noticeEl.style.display = 'block';
         } else {
           _backdrop.classList.remove('open');
+          _backdrop.style.display = 'none';
         }
       };
       secFeed.appendChild(folBtn);
@@ -118,6 +196,7 @@
       homeBtn.type = 'button';
       homeBtn.className = 'nx-ig-btn secondary';
       homeBtn.textContent = 'Return to Home Feed';
+      styleBtn(homeBtn, 'secondary');
       homeBtn.onclick = function () {
         var res = ns.openHomeFeed();
         if (!res.ok && _noticeEl) {
@@ -125,6 +204,7 @@
           _noticeEl.style.display = 'block';
         } else {
           _backdrop.classList.remove('open');
+          _backdrop.style.display = 'none';
         }
       };
       secFeed.appendChild(homeBtn);
@@ -137,6 +217,7 @@
     var tReels = doc.createElement('div');
     tReels.className = 'nx-ig-section-title';
     tReels.textContent = 'Reels & Comments (Experimental)';
+    styleSection(secReels, tReels);
     secReels.appendChild(tReels);
     secReels.appendChild(toggleRow(
       'Reels 2x speed gestures',
@@ -150,6 +231,7 @@
     speedBtn.textContent = prefs.reels2xLocked
       ? '2x Speed: LOCKED (Tap to restore 1x)'
       : 'Manual 2x Speed Toggle (Fallback)';
+    styleBtn(speedBtn, 'secondary');
     speedBtn.onclick = function () {
       var res = ns.toggleManual2xSpeed ? ns.toggleManual2xSpeed() : { ok: false, message: 'Unavailable' };
       if (_noticeEl && res.message) {
@@ -192,6 +274,7 @@
     var tUi = doc.createElement('div');
     tUi.className = 'nx-ig-section-title';
     tUi.textContent = 'Appearance & Controls';
+    styleSection(secUi, tUi);
     secUi.appendChild(tUi);
     secUi.appendChild(toggleRow('Compact interface', null, prefs.compactMode, function (v) {
       ns.updatePrefs({ compactMode: v });
@@ -231,6 +314,7 @@
     resetBtn.type = 'button';
     resetBtn.className = 'nx-ig-btn danger';
     resetBtn.textContent = 'Reset Customization';
+    styleBtn(resetBtn, 'danger');
     resetBtn.onclick = function () {
       ns.resetAllPrefs();
       renderPanelBody(panel);
