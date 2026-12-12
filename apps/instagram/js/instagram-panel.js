@@ -70,7 +70,10 @@
     close.type = 'button';
     close.className = 'nx-ig-close-btn';
     close.textContent = 'Close';
-    close.onclick = function () { _backdrop.classList.remove('open'); };
+    close.onclick = function () {
+      _backdrop.classList.remove('open');
+      _backdrop.style.display = 'none';
+    };
     head.appendChild(title);
     head.appendChild(close);
     panel.appendChild(head);
@@ -284,6 +287,7 @@
       _fab.style.justifyContent = 'center';
       _fab.style.boxShadow = '0 6px 18px rgba(0,0,0,0.45)';
       _fab.addEventListener('pointerdown', function (e) {
+        if (e.stopPropagation) e.stopPropagation();
         _dragging = true;
         _didDrag = false;
         _dragStartX = e.clientX || 0;
@@ -317,13 +321,18 @@
         _dragging = false;
       });
       _fab.addEventListener('pointercancel', function () { _dragging = false; });
-      _fab.onclick = function () {
+      _fab.onclick = function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        if (e && e.preventDefault) e.preventDefault();
         if (_didDrag) {
           _didDrag = false;
           return;
         }
         if (!_backdrop) return;
         renderPanelBody(_backdrop.firstChild);
+        _backdrop.style.display = 'flex';
+        _backdrop.style.opacity = '1';
+        _backdrop.style.pointerEvents = 'auto';
         _backdrop.classList.add('open');
       };
       doc.body.appendChild(_fab);
@@ -336,11 +345,33 @@
       _backdrop.className = 'nx-ig-backdrop';
       _backdrop.setAttribute('role', 'dialog');
       _backdrop.setAttribute('aria-label', 'NEXORA Instagram Customization Panel');
+      _backdrop.style.position = 'fixed';
+      _backdrop.style.inset = '0';
+      _backdrop.style.zIndex = '2147483646';
+      _backdrop.style.background = 'rgba(5, 7, 14, 0.62)';
+      _backdrop.style.display = 'none';
+      _backdrop.style.alignItems = 'flex-end';
+      _backdrop.style.justifyContent = 'center';
+
       var panel = doc.createElement('div');
       panel.className = 'nx-ig-panel';
+      panel.style.width = '100%';
+      panel.style.maxWidth = '460px';
+      panel.style.maxHeight = '82dvh';
+      panel.style.overflowY = 'auto';
+      panel.style.background = '#141826';
+      panel.style.color = '#f4f6fb';
+      panel.style.borderTopLeftRadius = '20px';
+      panel.style.borderTopRightRadius = '20px';
+      panel.style.padding = '16px 16px 24px';
+      panel.style.fontFamily = 'system-ui, -apple-system, sans-serif';
+      panel.style.boxSizing = 'border-box';
       _backdrop.appendChild(panel);
       _backdrop.onclick = function (e) {
-        if (e.target === _backdrop) _backdrop.classList.remove('open');
+        if (e.target === _backdrop) {
+          _backdrop.classList.remove('open');
+          _backdrop.style.display = 'none';
+        }
       };
       doc.body.appendChild(_backdrop);
     }
