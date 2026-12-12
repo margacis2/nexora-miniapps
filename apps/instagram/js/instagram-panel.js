@@ -59,7 +59,9 @@
   function renderPanelBody(panel) {
     var doc = global.document;
     var prefs = ns.getPrefs();
-    panel.innerHTML = '';
+    while (panel.firstChild) {
+      panel.removeChild(panel.firstChild);
+    }
 
     var head = doc.createElement('div');
     head.className = 'nx-ig-panel-head';
