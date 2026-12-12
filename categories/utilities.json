@@ -12,7 +12,7 @@
       "version": "1.0.0",
       "minimumHostVersion": "0.1.0",
       "packageUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/telegram-web/telegram-web.nexora",
-      "sha256": "d04174541cc5256686805051c314a81f26531e3110a22a6fbd684c000dcd32af",
+      "sha256": "669fcf45211a5087b040b066bc4ba26f981dd0b861870bc98bcf9498b30c3de7",
       "packageSizeBytes": 779,
       "permissions": [
         "camera",
@@ -40,7 +40,7 @@
       "version": "1.0.0",
       "minimumHostVersion": "0.1.0",
       "packageUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/whatsapp-web/whatsapp-web.nexora",
-      "sha256": "39b0082d825c4180523bc83f025ac67fb8790fc8deb83e942456c6457041f06e",
+      "sha256": "2450affb05ef5650e40f024e55352cb98c6f8f36fe68ef6e9b7d30f94e8e7c51",
       "packageSizeBytes": 802,
       "permissions": [
         "camera",
@@ -69,7 +69,7 @@
       "minimumHostVersion": "0.1.0",
       "packageUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/password-dice/password-dice.nexora",
       "bundledAsset": "assets/miniapps/password-dice.nexora",
-      "sha256": "abb4e34c8c9da2dab9717084232f84e80568dfd3bc4ad75fc6ab2291c97cca63",
+      "sha256": "026753d4c13d95ce9c86814d4b304ecf5e4d1ec981129a231cd2021f98cb85e7",
       "packageSizeBytes": 2241,
       "permissions": [
         "clipboard.write"
@@ -94,7 +94,7 @@
       "minimumHostVersion": "0.1.0",
       "packageUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/quick-scratchpad/quick-scratchpad.nexora",
       "bundledAsset": "assets/miniapps/quick-scratchpad.nexora",
-      "sha256": "3236b2b2b3309ea31908955837425bae46458a4d188cdb05c9a39a99ae5f972a",
+      "sha256": "57cfce948e1bef6b5d4105c94cc4348ffb8507ae2f6167cd9292faf353710d6e",
       "packageSizeBytes": 2299,
       "permissions": [
         "storage",

@@ -246,6 +246,27 @@
   var _fabStartLeft = 0;
   var _fabStartTop = 0;
 
+  var _lastOpenAt = 0;
+
+  function openNxPanel() {
+    var now = Date.now();
+    if (now - _lastOpenAt < 250) return;
+    _lastOpenAt = now;
+    if (!_backdrop) return;
+    _backdrop.style.display = 'flex';
+    _backdrop.style.opacity = '1';
+    _backdrop.style.pointerEvents = 'auto';
+    _backdrop.classList.add('open');
+    try {
+      renderPanelBody(_backdrop.firstChild);
+    } catch (err) {
+      var p = _backdrop.firstChild;
+      if (p) {
+        p.textContent = 'NX Panel Error: ' + (err && err.message ? err.message : String(err));
+      }
+    }
+  }
+
   function applyFabPosition(prefs) {
     if (!_fab) return;
     if (typeof prefs.dragX === 'number' && typeof prefs.dragY === 'number') {
@@ -315,27 +336,24 @@
           _fab.style.bottom = 'auto';
         }
       });
-      _fab.addEventListener('pointerup', function () {
-        if (_dragging && _didDrag) {
+      _fab.addEventListener('pointerup', function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        var wasDrag = _didDrag;
+        if (_dragging && wasDrag) {
           var rect = _fab.getBoundingClientRect();
           ns.updatePrefs({ dragX: Math.round(rect.left), dragY: Math.round(rect.top) });
         }
         _dragging = false;
+        _didDrag = false;
+        if (!wasDrag) {
+          openNxPanel();
+        }
       });
-      _fab.addEventListener('pointercancel', function () { _dragging = false; });
+      _fab.addEventListener('pointercancel', function () { _dragging = false; _didDrag = false; });
       _fab.onclick = function (e) {
         if (e && e.stopPropagation) e.stopPropagation();
         if (e && e.preventDefault) e.preventDefault();
-        if (_didDrag) {
-          _didDrag = false;
-          return;
-        }
-        if (!_backdrop) return;
-        renderPanelBody(_backdrop.firstChild);
-        _backdrop.style.display = 'flex';
-        _backdrop.style.opacity = '1';
-        _backdrop.style.pointerEvents = 'auto';
-        _backdrop.classList.add('open');
+        openNxPanel();
       };
       doc.body.appendChild(_fab);
     }
