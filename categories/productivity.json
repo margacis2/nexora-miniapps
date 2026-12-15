@@ -13,7 +13,7 @@
       "minimumHostVersion": "0.1.0",
       "packageUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/focus-timer/focus-timer.nexora",
       "bundledAsset": "assets/miniapps/focus-timer.nexora",
-      "sha256": "5db8c4d43c8f75203babe962612ca915159c96788aac87c16c800708cbc10821",
+      "sha256": "0e9921d28ee3e0494359149d8465435f387f57c0ded1c5bae1e39a39488e72dc",
       "packageSizeBytes": 3567,
       "permissions": [
         "storage",

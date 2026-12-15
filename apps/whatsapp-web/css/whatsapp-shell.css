@@ -6,7 +6,14 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Leave a clean top cushion when fullscreen NEXORA switch pill is shown */
+/* Fit official desktop WhatsApp Web cleanly on narrow portrait phones without horizontal clipping */
+@media (max-width: 640px) {
+  body {
+    zoom: 0.62;
+  }
+}
+
+/* Leave a clean bottom cushion for keyboard/gesture insets */
 body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }

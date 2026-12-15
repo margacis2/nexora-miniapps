@@ -15,7 +15,7 @@
       "minimumHostVersion": "0.1.0",
       "packageUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/focus-timer/focus-timer.nexora",
       "bundledAsset": "assets/miniapps/focus-timer.nexora",
-      "sha256": "5db8c4d43c8f75203babe962612ca915159c96788aac87c16c800708cbc10821",
+      "sha256": "0e9921d28ee3e0494359149d8465435f387f57c0ded1c5bae1e39a39488e72dc",
       "packageSizeBytes": 3567,
       "permissions": [
         "storage",
@@ -41,7 +41,7 @@
       "minimumHostVersion": "0.1.0",
       "packageUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/password-dice/password-dice.nexora",
       "bundledAsset": "assets/miniapps/password-dice.nexora",
-      "sha256": "50c43c6feab7b83d2daf28fbf55626662297515837e46d6cfdff91bd8186e9d0",
+      "sha256": "dbc6236cdc5e9f60a18595973feb953edd15d187c2440890ca26a93455a66973",
       "packageSizeBytes": 2241,
       "permissions": [
         "clipboard.write"
@@ -66,7 +66,7 @@
       "minimumHostVersion": "0.1.0",
       "packageUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/quick-scratchpad/quick-scratchpad.nexora",
       "bundledAsset": "assets/miniapps/quick-scratchpad.nexora",
-      "sha256": "db9c0d37775c1c7b3054db0a0772f07ec843aebd019cb5d0e83335582bfd62c6",
+      "sha256": "a3e0e73247e11ce8be91ebf3cbe01217c7c1cd63c91bcabf22ff2a7389c3d1b4",
       "packageSizeBytes": 2299,
       "permissions": [
         "storage",
@@ -96,7 +96,7 @@
       "cssUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/instagram/css/instagram-tweaks.css",
       "minimumHostVersion": "0.1.0",
       "packageUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/instagram/instagram.nexora",
-      "sha256": "56e5e7556c0e246fc545fb1bb19c5247f30846bd84c29bfc35634a55f287ede5",
+      "sha256": "5ad809ad94728d5e0f7f4a60dfd48385185705045a343919d4e442b804a39b3e",
       "packageSizeBytes": 27006,
       "permissions": [
         "camera",
@@ -126,7 +126,7 @@
       "cssUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/telegram-web/css/telegram-shell.css",
       "minimumHostVersion": "0.1.0",
       "packageUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/telegram-web/telegram-web.nexora",
-      "sha256": "601ce15f4ca5ff012733855ee0efced255a75c7956ff8f1e60a035c1b84a87c8",
+      "sha256": "a54f02ca94cf7a98297f6e9e10f05275edad23a0c97a123467fabb2862b738d5",
       "packageSizeBytes": 2496,
       "permissions": [
         "camera",
@@ -151,13 +151,13 @@
       "description": "Official WhatsApp Web (web.whatsapp.com) inside NEXORA's isolated webapp runtime with persistent sessions, native uploads, blob/CDN downloads, and responsive controls.",
       "category": "web-apps",
       "type": "webapp",
-      "version": "1.1.0",
-      "cssVersion": "2",
+      "version": "1.1.1",
+      "cssVersion": "3",
       "cssUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/whatsapp-web/css/whatsapp-shell.css",
       "minimumHostVersion": "0.1.0",
       "packageUrl": "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/apps/whatsapp-web/whatsapp-web.nexora",
-      "sha256": "37cc167b11e81c444ba5df9f1612370053a809262e2fbf54984a1e8339a11334",
-      "packageSizeBytes": 2975,
+      "sha256": "7d8600b7aa8a05a16237639ce749ca1f7ff554d85736e33d47713dcb121aa1e3",
+      "packageSizeBytes": 3062,
       "permissions": [
         "camera",
         "microphone",
