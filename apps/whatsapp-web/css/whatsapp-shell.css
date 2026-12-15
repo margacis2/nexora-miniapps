@@ -1,0 +1,12 @@
+/* NEXORA WhatsApp Web Shell Tweaks (Lightweight & Non-Invasive) */
+html,
+body {
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Leave a clean top cushion when fullscreen NEXORA switch pill is shown */
+body {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
