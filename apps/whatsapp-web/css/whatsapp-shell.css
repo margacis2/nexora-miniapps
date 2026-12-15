@@ -7,9 +7,9 @@ body {
 }
 
 /* Fit official desktop WhatsApp Web cleanly on narrow portrait phones without horizontal clipping */
-@media (max-width: 640px) {
+@media screen and (orientation: portrait) and (max-device-width: 540px) {
   body {
-    zoom: 0.62;
+    zoom: 0.56;
   }
 }
 
