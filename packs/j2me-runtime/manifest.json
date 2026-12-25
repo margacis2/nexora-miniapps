@@ -1,15 +1,15 @@
 {
     "id":  "j2me-runtime-arm64-v8a",
-    "sizeBytes":  1912625,
+    "sizeBytes":  1914330,
     "entryClass":  "com.nexora.j2me.NexoraJ2meRuntime",
     "abi":  "arm64-v8a",
     "name":  "NEXORA In-App J2ME Engine (MIDP 2.0 / M3G / Mascot3D)",
     "fileName":  "nexora-j2me-runtime.zip",
     "minHostApi":  26,
-    "version":  "1.0.4",
+    "version":  "1.0.5",
     "sourceRepo":  "https://github.com/nikita36078/J2ME-Loader",
     "downloadUrl":  "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/packs/j2me-runtime/nexora-j2me-runtime.zip",
     "updatedAt":  "2026-12-25T00:00:00Z",
     "license":  "Apache-2.0",
-    "sha256":  "12b0a9dfbb8ac60e32d1bce59215ade4b9fbc79c4748735d9f364ac56b00b6b5"
+    "sha256":  "d487344b47769ed233b6e16ef7e1c33bd883294194ed529bdda3dc8028bc93ce"
 }
