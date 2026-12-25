@@ -1,0 +1,10 @@
+NEXORA On-Demand J2ME Runtime Pack
+Copyright (c) 2026 NEXORA Ecosystem
+
+Includes components from:
+- J2ME-Loader (https://github.com/nikita36078/J2ME-Loader) - Apache License 2.0
+- MicroEmulator (org.microemu) - Apache License 2.0
+- Android dx dexer (com.android.dx) - Apache License 2.0
+- Google Gson (com.google.gson) - Apache License 2.0
+- OW2 ASM (org.objectweb.asm) - BSD-3-Clause
+- Google Oboe (liboboe.so) - Apache License 2.0
