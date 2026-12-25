@@ -6,12 +6,12 @@
                       "id":  "j2me-runtime-arm64-v8a",
                       "fileName":  "nexora-j2me-runtime.zip",
                       "manifestUrl":  "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/packs/j2me-runtime/manifest.json",
-                      "version":  "1.0.0",
+                      "version":  "1.0.1",
                       "abi":  "arm64-v8a",
                       "name":  "NEXORA In-App J2ME Engine",
-                      "sha256":  "9942c882ef9f1d441b96a13d8f12a15774d7d73ef5d1584b4bd76a72910164ec",
+                      "sha256":  "d2b0be56482ff28f5f589d9cbfa06e80bc56f68584fcba9d12f23875f8a0184d",
                       "license":  "Apache-2.0",
-                      "sizeBytes":  1908333
+                      "sizeBytes":  1908365
                   }
               ]
 }
