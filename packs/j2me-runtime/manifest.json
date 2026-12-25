@@ -6,10 +6,10 @@
     "name":  "NEXORA In-App J2ME Engine (MIDP 2.0 / M3G / Mascot3D)",
     "fileName":  "nexora-j2me-runtime.zip",
     "minHostApi":  26,
-    "version":  "1.0.2",
+    "version":  "1.0.3",
     "sourceRepo":  "https://github.com/nikita36078/J2ME-Loader",
     "downloadUrl":  "https://raw.githubusercontent.com/margacis2/nexora-miniapps/main/packs/j2me-runtime/nexora-j2me-runtime.zip",
     "updatedAt":  "2026-12-25T00:00:00Z",
     "license":  "Apache-2.0",
-    "sha256":  "2811aaf596cfea5991871987e424fb72a4998d43384223e22eec8b7365e6cbfc"
+    "sha256":  "db862c3de9e4f1b678726077305ebdadcf0b58044c2c46e09314c8ee961e848c"
 }
